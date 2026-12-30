@@ -1,6 +1,6 @@
 # Network Monitoring Labs
 
-Companion laboratory simulator for Stephen Bavington's *Network Monitoring and Security: From Ethernet Hubs to FPGA-Accelerated Inspection*. Edition 1.0.0 (editorial review).
+Companion laboratory simulator for Stephen Bavington's *Network Monitoring and Security: From Ethernet Hubs to FPGA-Accelerated Inspection*. Edition 1.0.0 (first edition).
 
 This is an original, vendor-neutral, deterministic education project. It includes the seven synthetic captures referenced in Appendix F, a local packet explorer, a configurable flow-affinity model, an engineering calculator, and a design worksheet. It never transmits the captured packets, discovers a real network, or contains customer data, real credentials, or attack traffic. It is not a production IDS or packet broker.
 
@@ -71,6 +71,7 @@ You can read all seven files using the CLI. For Lab 8, vary the sensor count. Th
 ```bash
 python3 test_labs.py
 python3 -m unittest discover -s tests
+node tests/test_design.js  # optional JavaScript logic test; requires Node.js
 ```
 
 The tests verify all seven record counts, complete-transport checksums, SYN/ACK arithmetic, payload presence and capture slicing, VLAN offset, duplication interval, ARP/DNS decoding, symmetric flow assignment, tenant collision, Mpps, buffering, N+1 and stage-counter behavior. The optional `tests/browser_smoke.py` uses Playwright and Chromium on a test host to exercise the student UI. Start the server on port 8085 for this test; use LAB_BASE / CHROMIUM environment variables to change defaults.
@@ -81,6 +82,6 @@ The tests verify all seven record counts, complete-transport checksums, SYN/ACK 
 * Lab 8 is a teaching hash model, not any vendor's proprietary algorithm. It does not produce a live packet-broker data plane.
 * Lab 9 uses decimal units; minimum frame occupancy is normally 84 bytes at the modeled Ethernet MAC/PHY boundary. Actual hardware accounting and burst buffer behavior differ.
 * Lab 10 estimates rate and identifies incomplete design worksheets. It does not validate production equipment, network reachability or security policy. The student must substantiate the assumptions.
-* This project is intended to accompany the book and be used by readers in a local learning environment. No separate open-source redistribution license has yet been selected for the editorial package.
+* This project is intended to accompany the book and be used by readers in a local learning environment. No separate open-source redistribution license has been selected.
 
 Author: Stephen Bavington. No employer affiliation or endorsement implied.
